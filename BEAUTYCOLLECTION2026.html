@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BEAUTYCOLLECTION 2026｜営業向け運用説明資料</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Montserrat:wght@700;900&display=swap');
+
+  :root {
+    --green: #3aaa6e;
+    --green-dark: #1f7a4a;
+    --green-light: #e8f7ef;
+    --accent: #f5a623;
+    --accent-light: #fff8ed;
+    --pink: #e8506a;
+    --pink-light: #fdeef1;
+    --blue: #2d7dd2;
+    --blue-light: #eaf3fc;
+    --text: #1a1a2e;
+    --text-mid: #4a4a6a;
+    --text-light: #8888aa;
+    --bg: #f7f8fc;
+    --white: #ffffff;
+    --shadow: 0 4px 24px rgba(60,80,120,0.10);
+    --shadow-sm: 0 2px 8px rgba(60,80,120,0.08);
+    --radius: 16px;
+    --radius-sm: 10px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+  }
+
+  /* ===== HEADER ===== */
+  .header {
+    background: linear-gradient(135deg, var(--green-dark) 0%, var(--green) 60%, #5dc98a 100%);
+    color: white;
+    padding: 40px 48px 36px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 260px; height: 260px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 50%;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 40%;
+    width: 320px; height: 320px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+  }
+  .header-tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.22);
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 20px;
+    padding: 4px 16px;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    margin-bottom: 14px;
+    font-weight: 700;
+  }
+  .header h1 {
+    font-family: 'Montserrat', 'Noto Sans JP', sans-serif;
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+  .header h1 span { color: var(--accent); }
+  .header-sub {
+    font-size: 15px;
+    opacity: 0.88;
+    font-weight: 500;
+  }
+  .header-date {
+    position: absolute;
+    top: 40px; right: 48px;
+    background: rgba(255,255,255,0.15);
+    border-radius: var(--radius-sm);
+    padding: 10px 20px;
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.5;
+    z-index: 1;
+  }
+  .header-date strong { display: block; font-size: 18px; font-weight: 900; }
+
+  /* ===== MAIN ===== */
+  .main { max-width: 900px; margin: 0 auto; padding: 40px 24px 60px; }
+
+  /* ===== ALERT BOX ===== */
+  .alert-box {
+    background: var(--pink-light);
+    border: 2.5px solid var(--pink);
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    margin-bottom: 36px;
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+  }
+  .alert-icon {
+    font-size: 36px;
+    flex-shrink: 0;
+    line-height: 1;
+    margin-top: 2px;
+  }
+  .alert-box h2 {
+    color: var(--pink);
+    font-size: 18px;
+    font-weight: 900;
+    margin-bottom: 6px;
+  }
+  .alert-box p { font-size: 14px; color: var(--text-mid); line-height: 1.75; }
+
+  /* ===== SECTION TITLE ===== */
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--green-dark);
+    margin-bottom: 20px;
+    margin-top: 44px;
+  }
+  .section-title::before {
+    content: '';
+    display: block;
+    width: 6px; height: 28px;
+    background: var(--green);
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+
+  /* ===== CHANGE COMPARISON ===== */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 0;
+    margin-bottom: 36px;
+    align-items: stretch;
+  }
+  .compare-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 24px 22px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .compare-card.old { border-top: 5px solid #ccc; }
+  .compare-card.new { border-top: 5px solid var(--green); }
+  .compare-label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    padding: 3px 10px;
+    border-radius: 20px;
+    display: inline-block;
+    width: fit-content;
+  }
+  .compare-card.old .compare-label { background: #eee; color: #888; }
+  .compare-card.new .compare-label { background: var(--green-light); color: var(--green-dark); }
+  .compare-card h3 { font-size: 16px; font-weight: 900; line-height: 1.4; }
+  .compare-card.old h3 { color: #999; text-decoration: line-through; }
+  .compare-card.new h3 { color: var(--green-dark); }
+  .compare-card p { font-size: 13px; color: var(--text-mid); line-height: 1.75; }
+  .compare-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 16px;
+    font-size: 28px;
+    color: var(--green);
+    flex-shrink: 0;
+  }
+
+  /* ===== FLOW STEPS ===== */
+  .flow-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+    margin-bottom: 36px;
+  }
+  .flow-step {
+    display: flex;
+    gap: 20px;
+    align-items: stretch;
+    position: relative;
+  }
+  .flow-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+    width: 56px;
+  }
+  .flow-num {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: var(--green);
+    color: white;
+    font-size: 20px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 3px 12px rgba(58,170,110,0.35);
+    font-family: 'Montserrat', sans-serif;
+    z-index: 1;
+  }
+  .flow-line {
+    width: 3px;
+    flex: 1;
+    background: linear-gradient(to bottom, var(--green-light), var(--green-light));
+    margin: 4px 0;
+    min-height: 20px;
+  }
+  .flow-body {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 16px;
+    flex: 1;
+    border-left: 4px solid var(--green-light);
+  }
+  .flow-body h3 {
+    font-size: 16px;
+    font-weight: 900;
+    color: var(--green-dark);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .flow-body h3 .icon { font-size: 22px; }
+  .flow-body p { font-size: 13.5px; color: var(--text-mid); line-height: 1.8; }
+  .flow-body .tip {
+    background: var(--accent-light);
+    border-left: 4px solid var(--accent);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: #7a5500;
+    margin-top: 12px;
+    line-height: 1.7;
+  }
+  .flow-body .tip strong { color: #c47400; }
+
+  /* ===== ILLUSTRATION: ENTRY CARD ===== */
+  .illus-wrap {
+    background: var(--blue-light);
+    border: 2px solid #b3d4f5;
+    border-radius: var(--radius);
+    padding: 28px 28px 24px;
+    margin: 0 0 36px;
+    display: flex;
+    gap: 28px;
+    align-items: flex-start;
+  }
+  .illus-phone {
+    flex-shrink: 0;
+    width: 110px;
+  }
+  .phone-frame {
+    width: 110px;
+    background: #1a1a2e;
+    border-radius: 22px;
+    padding: 10px 8px;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.18);
+    position: relative;
+  }
+  .phone-frame::before {
+    content: '';
+    display: block;
+    width: 40px; height: 8px;
+    background: #333;
+    border-radius: 4px;
+    margin: 0 auto 8px;
+  }
+  .phone-screen {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 10px 8px;
+    min-height: 160px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .ps-header {
+    background: var(--green);
+    color: white;
+    border-radius: 6px;
+    text-align: center;
+    padding: 4px 0;
+    font-size: 7px;
+    font-weight: 900;
+    letter-spacing: 0.05em;
+  }
+  .ps-title {
+    text-align: center;
+    font-size: 6.5px;
+    font-weight: 900;
+    color: var(--text);
+    margin-top: 2px;
+    line-height: 1.4;
+  }
+  .ps-badge {
+    background: var(--accent-light);
+    border: 1.5px dashed var(--accent);
+    border-radius: 6px;
+    text-align: center;
+    padding: 5px 3px;
+    margin: 3px 0;
+  }
+  .ps-badge .ps-icon { font-size: 18px; display: block; }
+  .ps-badge .ps-text { font-size: 5.5px; color: var(--text-mid); font-weight: 700; }
+  .ps-map-label {
+    font-size: 5.5px;
+    font-weight: 800;
+    color: var(--green-dark);
+    text-align: center;
+    margin-top: 3px;
+  }
+  .ps-map {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    margin-top: 2px;
+  }
+  .ps-map-cell {
+    background: var(--green-light);
+    border-radius: 3px;
+    height: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4.5px;
+    color: var(--green-dark);
+    font-weight: 700;
+    border: 1px solid #c5ead8;
+  }
+  .ps-map-cell.tapped {
+    background: var(--green);
+    color: white;
+    border-color: var(--green-dark);
+  }
+  .illus-info { flex: 1; }
+  .illus-info h3 { font-size: 17px; font-weight: 900; color: var(--blue); margin-bottom: 12px; }
+  .illus-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .illus-list li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 13.5px;
+    color: var(--text-mid);
+    line-height: 1.7;
+  }
+  .illus-list li::before {
+    content: '✓';
+    background: var(--blue);
+    color: white;
+    border-radius: 50%;
+    width: 20px; height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 900;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* ===== POINT CARDS ===== */
+  .point-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 36px;
+  }
+  .point-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 22px 18px;
+    box-shadow: var(--shadow-sm);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .point-icon { font-size: 36px; line-height: 1; }
+  .point-card h4 { font-size: 14px; font-weight: 900; color: var(--text); line-height: 1.4; }
+  .point-card p { font-size: 12.5px; color: var(--text-mid); line-height: 1.7; }
+  .point-card.green { border-top: 5px solid var(--green); }
+  .point-card.accent { border-top: 5px solid var(--accent); }
+  .point-card.blue { border-top: 5px solid var(--blue); }
+
+  /* ===== CTA BOX ===== */
+  .cta-box {
+    background: linear-gradient(135deg, var(--green-dark), var(--green));
+    border-radius: var(--radius);
+    padding: 32px 36px;
+    color: white;
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    margin-bottom: 36px;
+    box-shadow: 0 8px 32px rgba(31,122,74,0.25);
+  }
+  .cta-icon { font-size: 52px; flex-shrink: 0; }
+  .cta-box h2 { font-size: 20px; font-weight: 900; margin-bottom: 8px; }
+  .cta-box p { font-size: 14px; opacity: 0.9; line-height: 1.75; }
+  .cta-box strong { color: var(--accent); }
+
+  /* ===== WHY SIGNUP ===== */
+  .why-box {
+    background: var(--accent-light);
+    border: 2px solid #ffd280;
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    margin-bottom: 36px;
+  }
+  .why-box h3 { color: #a06000; font-size: 16px; font-weight: 900; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+  .why-steps {
+    display: flex;
+    gap: 0;
+    align-items: stretch;
+  }
+  .why-step {
+    flex: 1;
+    text-align: center;
+    padding: 16px 12px;
+    position: relative;
+  }
+  .why-step::after {
+    content: '▶';
+    position: absolute;
+    right: -10px; top: 50%;
+    transform: translateY(-50%);
+    font-size: 18px;
+    color: var(--accent);
+  }
+  .why-step:last-child::after { display: none; }
+  .why-step .ws-icon { font-size: 30px; margin-bottom: 8px; display: block; }
+  .why-step .ws-label { font-size: 12.5px; font-weight: 900; color: var(--text); line-height: 1.4; }
+  .why-step .ws-desc { font-size: 11.5px; color: var(--text-mid); margin-top: 4px; line-height: 1.5; }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    background: var(--green-dark);
+    color: rgba(255,255,255,0.7);
+    text-align: center;
+    padding: 20px;
+    font-size: 12px;
+  }
+  .footer strong { color: white; }
+
+  /* ===== PRINT / PAGE BREAK ===== */
+  @media print {
+    .header { break-after: avoid; }
+    .flow-step { break-inside: avoid; }
+    .point-grid { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<div class="header">
+  <div class="header-tag">🔔 INTERNAL / 社内向け資料</div>
+  <h1>BEAUTY<span>COLLECTION</span> 2026<br>営業チーム向け　運用変更のご案内</h1>
+  <p class="header-sub">当日の入場・チェックイン方法が変わりました。お客様への案内をお願いします。</p>
+  <div class="header-date">
+    <span>イベント日</span>
+    <strong>2026.5.12</strong>
+    <span>パシフィコ横浜 ノース<br>10:00〜16:00</span>
+  </div>
+</div>
+
+<!-- ===== MAIN ===== -->
+<div class="main">
+
+  <!-- ALERT -->
+  <div class="alert-box">
+    <div class="alert-icon">⚠️</div>
+    <div>
+      <h2>重要｜入場方法が変更になりました</h2>
+      <p>
+        当初、会場でのQRコードスキャンによる入場管理を予定していましたが、<br>
+        会場のWi-Fi環境・来場者のスマホの種類（キャリア・OS）の違いで
+        うまく起動しないケースがあることがわかったため、<br>
+        <strong>「返信メールの入場証を受付で見せる」方式に変更しました。</strong><br>
+        お客様へのご案内方法も変わりますので、必ずご一読ください。
+      </p>
+    </div>
+  </div>
+
+  <!-- BEFORE / AFTER -->
+  <div class="section-title">何がどう変わったの？</div>
+
+  <div class="compare-grid">
+    <div class="compare-card old">
+      <span class="compare-label">❌ 変更前（旧）</span>
+      <h3>会場でQRコードを読み込んで入場</h3>
+      <p>
+        来場者がスマホのカメラで会場入口のQRを読み取り、システムが認証して入場する仕組みでした。
+        ネット環境や機種によっては動作しないリスクがありました。
+      </p>
+    </div>
+    <div class="compare-arrow">→</div>
+    <div class="compare-card new">
+      <span class="compare-label">✅ 変更後（新）</span>
+      <h3>申込後に届く「入場証メール」を受付で見せるだけ！</h3>
+      <p>
+        事前申し込みをすると返信メールで「入場証」が届きます。当日はそのメール画面を受付スタッフに見せるだけで入場できます。ネット環境に左右されないシンプルな方法です。
+      </p>
+    </div>
+  </div>
+
+  <!-- FLOW -->
+  <div class="section-title">当日の流れ（全3ステップ）</div>
+
+  <div class="flow-wrap">
+    <!-- STEP 1 -->
+    <div class="flow-step">
+      <div class="flow-left">
+        <div class="flow-num">1</div>
+        <div class="flow-line"></div>
+      </div>
+      <div class="flow-body">
+        <h3><span class="icon">📋</span>事前申し込み（お客様にお願いすること）</h3>
+        <p>
+          お客様にイベント前に<strong>申込フォームからの事前登録</strong>をお願いします。<br>
+          申込フォームのQRコードはチラシ（表面）に掲載されています。
+        </p>
+        <div class="tip">
+          💡 <strong>大切なポイント：</strong>
+          申し込み時に入力するメールアドレスは、<strong>当日スマホで受け取れるアドレス</strong>を入れてもらうようご案内ください。
+          返信メールが迷惑メールに入る場合もあるので、確認してもらうよう一言添えると安心です。
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="flow-step">
+      <div class="flow-left">
+        <div class="flow-num">2</div>
+        <div class="flow-line"></div>
+      </div>
+      <div class="flow-body">
+        <h3><span class="icon">📧</span>入場証メールが届く</h3>
+        <p>
+          申し込み完了後、自動で<strong>「入場証」が記載された返信メール</strong>が届きます。<br>
+          このメールが当日の入場チケットになります。削除しないよう保存しておいてもらいましょう。
+        </p>
+        <div class="tip">
+          💡 メールが届かない場合は迷惑メールフォルダをご確認いただくようお伝えください。
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="flow-step">
+      <div class="flow-left">
+        <div class="flow-num">3</div>
+        <div class="flow-line"></div>
+      </div>
+      <div class="flow-body">
+        <h3><span class="icon">🏛️</span>当日｜入場証を受付で見せるだけ</h3>
+        <p>
+          会場入口で受付スタッフにメールに記載された<strong>「入場証」を画面で見せる</strong>だけ。<br>
+          スタッフが確認して入場完了です。QRのスキャンは不要です。
+        </p>
+      </div>
+    </div>
+
+    <!-- STEP 4 -->
+    <div class="flow-step">
+      <div class="flow-left">
+        <div class="flow-num">4</div>
+      </div>
+      <div class="flow-body">
+        <h3><span class="icon">🗺️</span>ブース訪問｜マップでタップしてチェック</h3>
+        <p>
+          入場証の画面には<strong>会場マップ</strong>も表示されています。<br>
+          訪問したメーカーブースをマップ上でタップするだけで、<strong>「どのサロンがどのブースに訪問したか」のログが自動で記録</strong>されます。
+        </p>
+        <div class="tip">
+          💡 <strong>営業チームへ：</strong>
+          このログはイベント後のサロン訪問時に活用できます！訪問済みのブースが把握できるので、特別企画などのクロージング商談に役立ててください。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ENTRY CARD ILLUSTRATION -->
+  <div class="section-title">「入場証」ってどんなもの？</div>
+
+  <div class="illus-wrap">
+    <div class="illus-phone">
+      <div class="phone-frame">
+        <div class="phone-screen">
+          <div class="ps-header">✉️ BEAUTYCOLLECTION 2026</div>
+          <div class="ps-title">🎟 入場証</div>
+          <div class="ps-badge">
+            <span class="ps-icon">🪪</span>
+            <span class="ps-text">受付でご提示ください</span>
+          </div>
+          <div class="ps-map-label">📍 ブース訪問マップ</div>
+          <div class="ps-map">
+            <div class="ps-map-cell tapped">A社</div>
+            <div class="ps-map-cell">B社</div>
+            <div class="ps-map-cell tapped">C社</div>
+            <div class="ps-map-cell">D社</div>
+            <div class="ps-map-cell">E社</div>
+            <div class="ps-map-cell tapped">F社</div>
+            <div class="ps-map-cell">G社</div>
+            <div class="ps-map-cell">H社</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="illus-info">
+      <h3>📱 スマホのメールで届く「入場証」のポイント</h3>
+      <ul class="illus-list">
+        <li>事前申し込み後に自動でメール返信。特別なアプリ不要でメール画面を見せるだけで入場OK。</li>
+        <li>入場証の中には<strong>会場ブースのマップ</strong>が表示されています。</li>
+        <li>訪問したいブースをタップするだけで訪問記録が自動保存。イベント後も確認できます。</li>
+        <li>QRスキャンやネット接続不要。スマホの機種に関係なく使えます。</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- WHY IMPORTANT -->
+  <div class="section-title">なぜ申し込みフォームからの事前登録が大切なの？</div>
+
+  <div class="why-box">
+    <h3>⚡ フォーム申し込みがないと、このサイクルが回りません</h3>
+    <div class="why-steps">
+      <div class="why-step">
+        <span class="ws-icon">📝</span>
+        <div class="ws-label">フォームから申し込み</div>
+        <div class="ws-desc">お客様の情報が登録される</div>
+      </div>
+      <div class="why-step">
+        <span class="ws-icon">📧</span>
+        <div class="ws-label">入場証メール届く</div>
+        <div class="ws-desc">IDが紐づいた入場証が発行</div>
+      </div>
+      <div class="why-step">
+        <span class="ws-icon">🗺️</span>
+        <div class="ws-label">ブース訪問ログが記録</div>
+        <div class="ws-desc">どのサロンがどこを回ったか把握</div>
+      </div>
+      <div class="why-step">
+        <span class="ws-icon">💼</span>
+        <div class="ws-label">商談に活用</div>
+        <div class="ws-desc">訪問ブースを元にクロージング！</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- POINT CARDS -->
+  <div class="section-title">営業の皆さんへ　3つのお願い</div>
+
+  <div class="point-grid">
+    <div class="point-card green">
+      <div class="point-icon">📢</div>
+      <h4>お客様への事前申し込みの案内を忘れずに</h4>
+      <p>チラシのQRまたは申込URLから必ず事前登録してもらうよう声がけをお願いします。当日飛び込みの方は入場証が届かず対応が複雑になります。</p>
+    </div>
+    <div class="point-card accent">
+      <div class="point-icon">📩</div>
+      <h4>「当日使うスマホのメール」で登録を</h4>
+      <p>入力するメールアドレスは当日スマホで見られるアドレスを。PCのメールを登録するとイベント当日に表示できないケースがあります。</p>
+    </div>
+    <div class="point-card blue">
+      <div class="point-icon">📊</div>
+      <h4>ブース訪問ログをイベント後の商談に活かす</h4>
+      <p>来場者がタップしたブースのログは事務局が管理します。イベント後サロンを訪問する際、興味を持ったメーカーへのアプローチに活用しましょう。</p>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-box">
+    <div class="cta-icon">🤝</div>
+    <div>
+      <h2>お客様への一言テンプレート</h2>
+      <p>
+        「BEAUTYCOLLECTION 2026にぜひご参加ください！当日の入場は<strong>事前申し込みで届くメールをスマホで見せるだけ</strong>でOKです。申し込みは添付のQRから30秒で完了します。<strong>申し込まれたアドレスに「入場証」が届きます</strong>ので、当日はそのメールをスタッフにご提示ください。会場マップからブースをタップすると訪問記録も残るので便利ですよ！」
+      </p>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <strong>BEAUTYCOLLECTION 2026</strong>　運営事務局　｜　社内向け資料・営業チーム配布用
+</div>
+
+</body>
+</html>
